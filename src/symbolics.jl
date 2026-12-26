@@ -152,10 +152,7 @@ function _compare_expressions(x::PyomoVar, y::Number)
     return pyconvert(Bool, Pyomo.compare_expressions(Py(x), Py(y)))
 end
 Base.isequal(x::C, y::Number) where {C <: PyomoVar} = _compare_expressions(x, y)
-# Resolves ambiguity with `isequal(::Real, ::AbstractFloat)`
-Base.isequal(x::C, y::AbstractFloat) where {C <: PyomoVar} = _compare_expressions(x, y)
 Base.isequal(x::PyomoVar, y::Symbolics.Num) = _compare_expressions(x, y)
-Base.isequal(x::PyomoVar, y::Complex) = _compare_expressions(x, y)
 Base.iszero(x::C) where {C <: PyomoVar} = false
 Base.isone(x::C) where {C <: PyomoVar} = false
 Base.isfinite(x::C) where {C <: PyomoVar} = true
