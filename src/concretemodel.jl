@@ -48,7 +48,6 @@ function ConcreteModel()
 end
 
 PythonCall.Py(x::ConcreteModel) = x.__py__
-PythonCall.pyconvert(::Type{ConcreteModel}, x::Py) = T(x)
 
 function Base.getproperty(model::ConcreteModel, sym::Symbol)
     return if isequal(sym, :__py__)
