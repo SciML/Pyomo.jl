@@ -137,6 +137,7 @@ end
 
     @test isequal(v, v)
     @test !isequal(v, 1.0)
+    @test !isequal(v, 1.0 + 0.0im)
 
     for f in [NaNMath.sin, NaNMath.cos, NaNMath.sqrt, NaNMath.log, NaNMath.exp]
         @test PyomoVar == typeof(f(v))
